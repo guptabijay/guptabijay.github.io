@@ -1610,3 +1610,8 @@ html:not(.js) .nav-links a.active { background: color-mix(in srgb, var(--accent)
 html { -webkit-tap-highlight-color: transparent; }
 a, button, [role="button"], label { -webkit-tap-highlight-color: transparent; }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+
+/* three certificates side by side on wide screens */
+@media (min-width: 900px) {
+    .cert-cards-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
