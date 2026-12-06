@@ -1630,3 +1630,18 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 @media (min-width: 901px) {
     .contact-social .contact-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* While the phone bar folds into the menu button (or back), hide the menu
+   instantly so its items never flash on screen */
+.site-header.nav-switching .nav-links,
+.site-header.nav-switching .nav-links *,
+.site-header.nav-switching .nav-links::before {
+    transition: none !important;
+    animation: none !important;
+}
+@media (max-width: 720px) {
+    .site-header.compact:not(.open) .nav-links {
+        visibility: hidden; opacity: 0; pointer-events: none;
+    }
+    .site-header.nav-switching.compact:not(.open) .nav-links { display: none; }
+}

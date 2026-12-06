@@ -212,7 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!compact && header.classList.contains('compact') && header.classList.contains('open')) {
                 menuBtn && menuBtn.click();
             }
-            header.classList.toggle('compact', compact);
+            if (compact !== header.classList.contains('compact')) {
+                // switch instantly: no fading menu items while the bar folds or unfolds
+                header.classList.add('nav-switching');
+                header.classList.toggle('compact', compact);
+                clearTimeout(header._switchT);
+                header._switchT = setTimeout(() => header.classList.remove('nav-switching'), 450);
+            }
         };
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
